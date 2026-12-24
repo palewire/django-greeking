@@ -1,6 +1,5 @@
-"""
-Create objects from past Los Angeles Times stories for use as boilerplate.
-"""
+"""Create objects from past Los Angeles Times stories for use as boilerplate."""
+
 from datetime import datetime
 
 from django.utils import lorem_ipsum
@@ -11,23 +10,35 @@ from django.utils import lorem_ipsum
 
 
 class Story:
-    """
-    A boilerplate story.
-    """
+    """A boilerplate story."""
 
     def __init__(
         self,
-        slug,
-        headline,
-        byline,
-        pub_date,
-        canonical_url,
-        kicker,
-        description,
-        sources,
-        credits,
-        content,
-    ):
+        slug: str,
+        headline: str,
+        byline: str,
+        pub_date: datetime,
+        canonical_url: str,
+        kicker: str,
+        description: str,
+        sources: str,
+        credits: str,
+        content: str,
+    ) -> None:
+        """Create a story.
+
+        Args:
+            slug: The URL slug.
+            headline: The headline.
+            byline: The byline.
+            pub_date: The publication date.
+            canonical_url: The canonical URL.
+            kicker: The kicker.
+            description: The description.
+            sources: The sources.
+            credits: The credits.
+            content: The body text.
+        """
         self.slug = slug
         self.headline = headline
         self.byline = byline
@@ -41,11 +52,15 @@ class Story:
 
 
 class Quote:
-    """
-    A quote.
-    """
+    """A quote."""
 
-    def __init__(self, quote, source):
+    def __init__(self, quote: str, source: str) -> None:
+        """Create a quote.
+
+        Args:
+            quote: The quote text.
+            source: Who said it.
+        """
         self.quote = quote
         self.source = source
 
@@ -55,9 +70,15 @@ class Quote:
 #
 
 
-def get_story():
-    """
-    Returns a boiler plate story as an object.
+def get_story() -> Story:
+    """Return a boilerplate story as an object.
+
+    Returns:
+        The story.
+
+    Examples:
+        >>> get_story().headline
+        'This is not a headline'
     """
     return Story(
         slug="la-data-latimes-ipsum",
@@ -73,8 +94,14 @@ def get_story():
     )
 
 
-def get_quote():
-    """
-    Returns quote and its source.
+def get_quote() -> Quote:
+    """Return a quote and its source.
+
+    Returns:
+        The quote.
+
+    Examples:
+        >>> get_quote().quote
+        'This is not a pull quote'
     """
     return Quote(quote="This is not a pull quote", source="This is not a quote source")

@@ -1,28 +1,48 @@
-"""
-Utility functions for generating QuerySet object_lists that simulate data
-from django.contrib.comments
-"""
-import datetime
+"""Utility functions for generating lists that simulate django.contrib.comments data."""
+
+import datetime as dt
 import time
+from typing import Any
 
 
-def get_comment_list():
-    """
-    Returns a list of dummy comments.
+def get_comment_list() -> list["Quotable"]:
+    """Return a list of dummy comments.
+
+    Returns:
+        The comments.
+
+    Examples:
+        >>> len(get_comment_list()) > 0
+        True
     """
     return [Quotable(comment_id=i, **d) for i, d in enumerate(HIPHOP)]
 
 
 class Quotable:
-    """
-    A dummy comment for use as template filler.
+    """A dummy comment for use as template filler.
 
     Based on the models in django.contrib.comments.models
     """
 
     def __init__(
-        self, comment_id, user_name, user_email, user_url, comment, submit_date
-    ):
+        self,
+        comment_id: int,
+        user_name: str,
+        user_email: str,
+        user_url: str,
+        comment: str,
+        submit_date: dt.datetime,
+    ) -> None:
+        """Create a comment.
+
+        Args:
+            comment_id: The comment's identifier.
+            user_name: The commenter's name.
+            user_email: The commenter's email address.
+            user_url: The commenter's web address.
+            comment: The comment text.
+            submit_date: When the comment was submitted.
+        """
         self.comment_id = comment_id
         self.user_name = user_name
         self.user_email = user_email
@@ -31,13 +51,24 @@ class Quotable:
         self.submit_date = submit_date
 
 
-def make_datetime(date_string):
-    """Convert a string into a datetime object."""
+def make_datetime(date_string: str) -> dt.datetime:
+    """Convert a string into a datetime object.
+
+    Args:
+        date_string: A date like "1988-06-26 00:01".
+
+    Returns:
+        The datetime, without a time zone.
+
+    Examples:
+        >>> make_datetime("1988-06-26 00:01")
+        datetime.datetime(1988, 6, 26, 0, 1)
+    """
     date_format = "%Y-%m-%d %H:%M"
-    return datetime.datetime(*time.strptime(date_string, date_format)[0:5])
+    return dt.datetime(*time.strptime(date_string, date_format)[0:5])
 
 
-HIPHOP = [
+HIPHOP: list[dict[str, Any]] = [
     {
         "user_name": "Chuck D",
         "user_email": "chuck@publicenemy.com",

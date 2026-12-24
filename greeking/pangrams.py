@@ -1,5 +1,4 @@
-"""
-Pull pangrams from a variety of world languages for template testing.
+"""Pull pangrams from a variety of world languages for template testing.
 
 A pangram is a phrase that includes every letter of an alphabet.
 
@@ -35,19 +34,35 @@ diminue çà et là la qualité de son œuvre.",
 }
 
 
-def get_pangram(language="en"):
-    """
-    Returns a pangram in the specified language. The default is English.
+def get_pangram(language: str = "en") -> str:
+    """Return a pangram in the specified language. The default is English.
+
+    Args:
+        language: The two-letter abbreviation of the language.
+
+    Returns:
+        The pangram. Looking up an unknown language raises a `KeyError`.
+
+    Examples:
+        >>> get_pangram()
+        'The quick brown fox jumps over the lazy dog.'
     """
     return PANGRAMS[language]
 
 
-def get_html(pangram):
-    """
-    Renders the provided pangram in HTML by wrapping it in <p> tags.
+def get_html(pangram: str) -> str:
+    """Render the provided pangram in HTML by wrapping it in <p> tags.
 
     Linebreaks are replaced with <br> tags.
+
+    Args:
+        pangram: The text to render.
+
+    Returns:
+        The HTML.
+
+    Examples:
+        >>> get_html("The quick brown fox.")
+        '<p>The quick brown fox.</p>'
     """
-    html = "<p>%s</p>" % pangram
-    html = html.replace("\n", "<br>")
-    return html
+    return f"<p>{pangram}</p>".replace("\n", "<br>")

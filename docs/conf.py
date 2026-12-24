@@ -1,33 +1,27 @@
-"""Configure Sphinx configuration."""
-from __future__ import annotations
+"""Configuration file for the Sphinx documentation builder."""
 
-import os
-import sys
-from typing import Any
-from datetime import datetime
+from datetime import UTC, datetime
 
-sys.path.insert(0, os.path.abspath(".."))
+project = "django-greeking"
+author = "Ben Welsh"
+year = datetime.now(UTC).year
+copyright = f"{year}, {author}"
 
+language = "en"
+exclude_patterns = ["_build", "Thumbs.db", ".DS_Store"]
 source_suffix = ".md"
 master_doc = "index"
 
-project = "django-greeking"
-year = datetime.now().year
-copyright = f"{year} palewire"
-
-exclude_patterns = ["_build"]
+extensions = [
+    "palewire",
+    "myst_parser",
+    "sphinx.ext.napoleon",
+    "sphinx.ext.autodoc",
+]
 
 html_theme = "palewire"
-html_sidebars: dict[Any, Any] = {}
-html_theme_options: dict[Any, Any] = {
-    "canonical_url": f"https://palewi.re/docs/{project}/",
-    "nosidebar": True,
-}
-
-pygments_style = "sphinx"
-
-extensions = [
-    "myst_parser",
-    "sphinx.ext.autodoc",
-    "sphinx.ext.napoleon",
-]
+# The palewire extension derives the theme's canonical URL from html_baseurl.
+html_baseurl = f"https://palewi.re/docs/{project}/"
+# Keep the existing single-column page without a sidebar.
+palewire_layout = "narrow"
+palewire_navigation = "minimal"

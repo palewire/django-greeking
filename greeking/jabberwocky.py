@@ -1,7 +1,7 @@
-"""
-Pull text from Lewis Carroll's poem Jabberwocky for template greeking.
-"""
+"""Pull text from Lewis Carroll's poem Jabberwocky for template greeking."""
+
 from django.utils.html import format_html
+from django.utils.safestring import mark_safe
 
 VERSE = """'Twas brillig, and the slithy toves
 Did gyre and gimble in the wabe;
@@ -39,21 +39,39 @@ All mimsy were the borogoves,
 And the mome raths outgrabe."""
 
 
-def get_grafs(count=7):
-    """
-    Returns the specified number of paragraphs from "Jabberwocky."
+def get_grafs(count: int = 7) -> list[str]:
+    """Return the specified number of paragraphs from Jabberwocky.
 
     The default is seven, which will return the entire poem.
+
+    Args:
+        count: The number of paragraphs to return.
+
+    Returns:
+        The paragraphs.
+
+    Examples:
+        >>> len(get_grafs(2))
+        2
     """
-    return VERSE.split("\n\n")[0:count]
+    return list(VERSE.split("\n\n")[0:count])
 
 
-def get_html(grafs):
-    """
-    Renders the grafs provided in HTML by wrapping them in <p> tags.
+def get_html(grafs: list[str]) -> str:
+    """Render the grafs provided in HTML by wrapping them in <p> tags.
 
     Linebreaks are replaced with <br> tags.
+
+    Args:
+        grafs: The paragraphs to render.
+
+    Returns:
+        The HTML, marked safe for Django templates.
+
+    Examples:
+        >>> get_html(["One"])
+        '<p>One</p>'
     """
     html = [format_html("<p>{}</p>", p) for p in grafs]
     html = [p.replace("\n", "<br>") for p in html]
-    return format_html(str("\n\n".join(html)))
+    return mark_safe("\n\n".join(html))

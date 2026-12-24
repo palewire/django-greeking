@@ -1,0 +1,12 @@
+# Python terms
+pytest
+codespell
+sphinxcontrib
+venv
+uv
+__pycache__
+.pytest_cache
+
+# Words in the sample text
+juge
+everytime
